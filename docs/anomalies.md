@@ -94,6 +94,24 @@ Fichiers analysés :
 - Traitement retenu : lignes conservées telles quelles et signalées dans le journal
 - Impact : très faible sur les classements du service National (Q1, Q3)
 
+## ANO-12
+- Colonnes : Gare de départ, Gare d'arrivée
+- Description : une gare notée « 0 » a été signalée par un utilisateur sur data.gouv.fr (mars 2026)
+- Ampleur : 0 ligne dans le fichier téléchargé
+- Cause probable : erreur corrigée par le producteur depuis
+- Traitement retenu : contrôle gardé dans `lignes_utilisables()` au cas où elle reviendrait
+- Impact : aucun aujourd'hui
+- Source : anomalie relevée par Maya (ANO-09 dans son journal)
+
+## ANO-13
+- Colonnes : les 6 colonnes « Prct retard pour cause ... »
+- Description : la répartition des causes saute d'une année à l'autre (exemples : « prise en compte voyageurs » 3,7 % en 2019 puis 15,7 % en 2021 ; « gestion trafic » 24,5 % en 2025 puis 11,4 % en 2026)
+- Ampleur : années 2021 et 2026 entières
+- Cause probable : rupture de série, probable changement de règle d'attribution des causes (à confirmer auprès de la SNCF)
+- Traitement retenu : colonnes conservées, limite signalée dans le tableau de bord et le notebook
+- Impact : Q4, les comparaisons de causes entre années sont fragiles
+- Source : anomalie relevée par Maya (ANO-10 dans son journal)
+
 ## Contrôles réalisés sans anomalie
 - Doublons exacts : 0
 - Doublons fonctionnels (même mois, même service, même liaison) : 0
