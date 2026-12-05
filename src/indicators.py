@@ -30,7 +30,7 @@ def nom_cause(colonne):
 
 
 def lignes_utilisables(df):
-    """Lignes où un taux a du sens : des trains ont circulé et les gares sont connues (ANO-04, ANO-09)."""
+    """Lignes où un taux a du sens : des trains ont circulé et les gares sont connues (ANO-04, ANO-12)."""
     circules = df[PREVUES] - df[ANNULES]
     gares_ok = (df["Gare de départ"].astype(str) != "0") & (df["Gare d'arrivée"].astype(str) != "0")
     return df[(df[PREVUES] > 0) & (circules > 0) & gares_ok]

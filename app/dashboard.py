@@ -16,7 +16,7 @@ from src.cleaning import FICHIER_BRUT, charger_donnees, nettoyer
 
 st.set_page_config(page_title="Ponctualité des TGV", layout="wide")
 
-SOURCE = "Source : SNCF Voyageurs, régularité mensuelle TGV par liaisons (data.gouv.fr, Licence Ouverte)"
+SOURCE = "Source : SNCF Voyageurs, régularité mensuelle TGV par liaisons (data.gouv.fr, licence ODbL)"
 PALETTE = "viridis"  # lisible par les personnes daltoniennes
 
 
@@ -176,7 +176,7 @@ with onglet_causes:
         ).properties(title=titre(
             f"En {par_an['Annee'].max()}, la première cause est "
             f"{par_an[par_an['Annee'] == par_an['Annee'].max()].iloc[0]['cause'].lower()}")), width="stretch")
-        st.caption("Attention : la répartition change fortement en 2021 et en 2026 (rupture de série possible, ANO-10).")
+        st.caption("Attention : la répartition change fortement en 2021 et en 2026 (rupture de série possible, ANO-13).")
 
 # ---------- Encart des limites ----------
 with onglet_limites:
