@@ -10,8 +10,9 @@ import altair as alt
 import streamlit as st
 
 sys.path.append(str(Path(__file__).resolve().parent.parent))
-from src import indicators as ind  # noqa: E402
-from src.cleaning import FICHIER_BRUT, charger_donnees, nettoyer  # noqa: E402
+from src import indicators as ind
+from src import carte as car  # noqa: E402
+from src.cleaning import FICHIER_BRUT, charger_donnees, nettoyer
 
 st.set_page_config(page_title="Ponctualité des TGV", layout="wide")
 
@@ -193,3 +194,27 @@ with onglet_limites:
         "- **Analyse descriptive** : ces chiffres décrivent, ils n'expliquent pas et ne prévoient pas."
     )
     st.markdown("Détails : `docs/decisions.md` et `docs/anomalies.md`.")
+st.subheader("Carte des gares d'arrivée")
+placees, sans_position = car.donnees_carte(vue, car.charger_gares())
+if placees.empty:
+    st.info("Aucune gare à placer sur la carte pour ces filtres.")
+else:
+    pire = placees.loc[placees["taux"].idxmax()]
+    nom_pire = pire["Gare d'arrivée"]
+    constat = f"{nom_pire} a le taux de retard le plus élevé : {pire['taux']:.1f} %"
+    st.altair_chart(
+        car.construire_carte(placees).properties(title=titre(constat)),
+        width="stretch",
+    )
+    st.dataframe(
+        placees.sort_values("taux", ascending=False)
+        .head(10)[["Gare d'arrivée", "NOM_DEP", "taux", "trains"]]
+        .rename(columns={"NOM_DEP": "Département", "taux": "Taux de retard (%)"}),
+        hide_index=True,
+    )
+st.caption(
+    f"{sans_position:,} trains arrivent dans une gare sans position (gares étrangères, "
+    "Paris-Vaugirard) : ils ne figurent pas sur la carte. Source des positions : "
+    "« Gares TGV en France » (data.gouv.fr, licence ODbL), 6 gares corrigées à la main. "
+    "Voir docs/anomalies.md."
+)
