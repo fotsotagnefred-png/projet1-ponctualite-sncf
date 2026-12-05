@@ -1,4 +1,5 @@
 """Télécharge les jeux de données utilisés par l'analyse."""
+
 from datetime import date
 from pathlib import Path
 
@@ -8,12 +9,10 @@ RAW_DIR = Path(__file__).resolve().parent.parent / "data" / "raw"
 
 SOURCES = {
     "regularite_mensuelle_tgv_par_liaisons.csv": (
-        "https://www.data.gouv.fr/api/1/datasets/r/"
-        "91fe399d-cafa-4e72-8ba3-56d8717fdad4"
+        "https://www.data.gouv.fr/api/1/datasets/r/91fe399d-cafa-4e72-8ba3-56d8717fdad4"
     ),
     "gares_tgv_en_france.csv": (
-        "https://www.data.gouv.fr/api/1/datasets/r/"
-        "939bfbb2-e5de-4085-894a-61eb6c74312d"
+        "https://www.data.gouv.fr/api/1/datasets/r/939bfbb2-e5de-4085-894a-61eb6c74312d"
     ),
 }
 
